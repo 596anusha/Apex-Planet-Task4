@@ -1,0 +1,29 @@
+const products = [
+  { name: "Laptop", category: "Electronics", price: 700, rating: 4.5 },
+  { name: "Shoes", category: "Fashion", price: 50, rating: 4.0 },
+  { name: "Phone", category: "Electronics", price: 400, rating: 4.8 },
+  { name: "Watch", category: "Accessories", price: 120, rating: 4.3 }
+];
+
+function displayProducts(items) {
+  const list = document.getElementById("productList");
+  list.innerHTML = "";
+  items.forEach(p => {
+    const div = document.createElement("div");
+    div.className = "product-card";
+    div.innerHTML = `<h3>${p.name}</h3><p>Category: ${p.category}</p><p>Price: $${p.price}</p><p>⭐ ${p.rating}</p>`;
+    list.appendChild(div);
+  });
+}
+
+function filterByCategory(category) {
+  const filtered = category === "All" ? products : products.filter(p => p.category === category);
+  displayProducts(filtered);
+}
+
+function sortByRating() {
+  const sorted = [...products].sort((a, b) => b.rating - a.rating);
+  displayProducts(sorted);
+}
+
+window.onload = () => displayProducts(products);
